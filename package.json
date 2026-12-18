@@ -1,0 +1,23 @@
+{
+  "name": "@celesrenata/omniroute-plugin-atomic-topology",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Atomic topology WebGL renderer plugin for OmniRoute (extracted from fork release/v3.8.52 — OR-ATOM cluster)",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/celesrenata/omniroute-plugin-atomic-topology"
+  },
+  "peerDependencies": {
+    "react": ">=19",
+    "react-dom": ">=19",
+    "three": "0.186.1",
+    "@react-three/fiber": "9.8.1",
+    "zod": ">=3"
+  },
+  "scripts": {
+    "test": "node --import tsx/esm --test tests/unit/atomic-topology/*.test.ts tests/unit/telemetry/*.test.ts tests/unit/topology/*.test.ts",
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  }
+}
