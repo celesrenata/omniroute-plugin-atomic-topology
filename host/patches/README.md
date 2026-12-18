@@ -38,3 +38,31 @@ The fork's `ProviderTopology.tsx` uses `t("providerTopologyEmpty")` (common
 namespace) and `HomeProviderTopologySection` uses existing `home.*` keys
 (`providerTopology`, `activeError`, `topologyLegend*`). Check fork's
 `messages/en.json` for the exact key set if the host uses i18n.
+
+## REQUIRED: the scene stylesheet in the host `globals.css`
+
+The plugin ships **no CSS file** — every overlay (scene host backdrop,
+per-atom labels, the Lanes/States/Events legend, the Pause/Reset controls,
+the hover tooltip) is a bare class name whose presentation lives in the
+host's global stylesheet. If you vendor the components but skip this, the
+legend/controls render as unstyled, overlapping text on `/home` and the
+scene host loses its dark backdrop.
+
+Append the fork's `src/app/globals.css` "Atomic topology scene" block
+(`origin/release/v3.8.52` globals.css lines 857-1179, 323 lines) verbatim
+to the host `src/app/globals.css`. It defines:
+
+- `.atomic-topology-host`, `.atomic-scene-host`, `.atomic-scene-canvas`
+- `.atomic-labels__row` / `--projected` / `--roster` (label chips)
+- `.atomic-legend` + `__section` / `__item` / `__swatch` / `__note`
+- `.atomic-controls` + `__btn` / `__icon` / `__check` / `--paused`
+- `.atomic-tooltip` + `__header`
+
+Classes emitted but styled inline in the components (no globals.css rule
+needed): `atomic-overlays`, `atomic-scene-empty`, `atomic-detail`,
+`atomic-telemetry-status`, `atomic-telemetry-diagnostics`,
+`atomic-controls--live`.
+
+Regression guard: the host repo ships
+`tests/unit/atomic-topology-globals-css.test.ts` — keep it; it fails if
+any load-bearing selector or emitted `atomic-*` class goes unstyled.
