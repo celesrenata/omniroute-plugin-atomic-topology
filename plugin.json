@@ -1,0 +1,19 @@
+{
+  "name": "atomic-topology",
+  "version": "0.2.0",
+  "description": "Atomic topology WebGL2 renderer for the home provider graph — 3D scene, telemetry lanes, 2D/Atomic toggle. SOURCE-TREE artifact: on the celesrenata fork this ships COMPILED-IN (see builtinExtensions); the runtime entry is a dependency-free status probe. Install on a vanilla build by vendoring src/ + host/ and applying host/patches/.",
+  "author": "celesrenata",
+  "license": "MIT",
+  "main": "index.js",
+  "source": "marketplace",
+  "tags": ["topology", "dashboard", "visualization", "webgl"],
+  "requires": {
+    "omniroute": ">=3.8.52",
+    "permissions": []
+  },
+  "hooks": {
+    "onActivate": true,
+    "onDeactivate": true
+  },
+  "enabledByDefault": false
+}
